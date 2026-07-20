@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Whys Exercise | Synergy Performa Training and Consulting</title>
+    <style>
+        :root {
+            --navy: #1a3a4a;
+            --navy-light: #1e4d6b;
+            --gold: #c8963e;
+            --gold-light: #e8c573;
+            --bg: #fafaf8;
+            --card-bg: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #5a5a5a;
+            --border: #d9d5cc;
+            --input-bg: #fdfcf9;
+            --accent-1: #e8f0f4;
+            --accent-2: #fdf6ed;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 6px 24px rgba(0, 0, 0, 0.09);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --transition: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #eef1f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 16px;
+            color: var(--text);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .a4-container {
+            width: 100%;
+            max-width: 794px;
+            background: var(--bg);
+            box-shadow: var(--shadow-lg);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 20px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            justify-content: flex-end;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .toolbar .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+            white-space: nowrap;
+            letter-spacing: 0.02em;
+        }
+        .btn-save-pdf {
+            background: var(--navy);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(26, 58, 74, 0.3);
+        }
+        .btn-save-pdf:hover {
+            background: #163240;
+            box-shadow: 0 4px 14px rgba(26, 58, 74, 0.4);
+            transform: translateY(-1px);
+        }
+        .btn-save-pdf:active {
+            transform: scale(0.97);
+        }
+        .btn-reset {
+            background: #fff;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+        .btn-reset:hover {
+            background: #f0f4f7;
+        }
+        .save-indicator {
+            font-size: 0.78rem;
+            color: #6b8a5e;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-right: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .save-indicator.visible {
+            opacity: 1;
+        }
+        .save-indicator .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #5a9e4b;
+            animation: pulse-dot 1.8s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.7); }
+        }
+
+        .page-content {
+            padding: 28px 32px 20px 32px;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        .branding {
+            text-align: right;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 0.04em;
+            line-height: 1.3;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            max-width: 200px;
+        }
+        .branding .brand-icon {
+            display: inline-block;
+            font-size: 1.4rem;
+            margin-bottom: 2px;
+        }
+        .branding a {
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            display: block;
+            margin-top: 1px;
+            opacity: 0.7;
+        }
+        .branding a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .main-title {
+            text-align: center;
+            margin: 6px 0 20px 0;
+        }
+        .main-title h1 {
+            font-size: 1.9rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: var(--navy);
+            text-transform: uppercase;
+            display: inline-block;
+            position: relative;
+        }
+        .main-title h1::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background: var(--gold);
+            margin: 6px auto 0;
+            border-radius: 2px;
+        }
+        .main-title .sub-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .identity-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--gold);
+        }
+        .identity-field {
+            flex: 1 1 140px;
+            min-width: 120px;
+        }
+        .identity-field label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 4px;
+        }
+        .identity-field label .ico {
+            font-size: 1rem;
+        }
+        .identity-field input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid var(--border);
+            background: var(--input-bg);
+            padding: 9px 6px 7px 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: var(--transition);
+            border-radius: 2px;
+            outline: none;
+        }
+        .identity-field input:focus {
+            border-bottom-color: var(--gold);
+            background: #fffefb;
+            box-shadow: 0 2px 0 0 var(--gold-light);
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .section-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .section-card .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .section-card .section-header .section-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-1);
+        }
+        .section-card .section-header h2 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .section-card .section-hint {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 8px;
+            padding-left: 48px;
+            font-style: italic;
+        }
+        .section-card textarea,
+        .section-card input[type="text"] {
+            width: 100%;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--input-bg);
+            padding: 11px 14px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text);
+            resize: vertical;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+            line-height: 1.5;
+        }
+        .section-card textarea:focus,
+        .section-card input[type="text"]:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(200, 150, 62, 0.08);
+            background: #fffefb;
+        }
+        .section-card textarea {
+            min-height: 70px;
+        }
+
+        /* 5 Whys Cascade */
+        .whys-cascade {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+            padding-left: 0;
+        }
+        .why-step {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        .why-step .why-number-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            width: 52px;
+            flex-shrink: 0;
+            position: relative;
+            padding-top: 10px;
+        }
+        .why-step .why-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            box-shadow: 0 2px 6px rgba(26, 58, 74, 0.25);
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+        }
+        .why-step:nth-child(1) .why-circle { background: #1a3a4a; }
+        .why-step:nth-child(2) .why-circle { background: #1e4d6b; }
+        .why-step:nth-child(3) .why-circle { background: #225b7d; }
+        .why-step:nth-child(4) .why-circle { background: #276a91; }
+        .why-step:nth-child(5) .why-circle { background: #2c78a3; }
+        .why-step .why-connector {
+            width: 3px;
+            flex-grow: 1;
+            background: linear-gradient(to bottom, var(--navy-light), var(--gold-light));
+            border-radius: 2px;
+            min-height: 20px;
+            z-index: 1;
+            margin-top: 2px;
+        }
+        .why-step:last-child .why-connector {
+            background: linear-gradient(to bottom, var(--navy-light), transparent);
+            flex-grow: 0;
+            min-height: 8px;
+        }
+        .why-step .why-input-col {
+            flex: 1;
+            padding: 6px 0 6px 10px;
+        }
+        .why-step .why-input-col label {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .why-step .why-input-col input {
+            width: 100%;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--input-bg);
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .why-step .why-input-col input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(200, 150, 62, 0.07);
+            background: #fffefb;
+        }
+
+        .root-cause-highlight {
+            background: linear-gradient(135deg, #fef9f0 0%, #fdf3e2 100%);
+            border: 2px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+        .root-cause-highlight .section-header .section-icon {
+            background: #fdf0d5;
+        }
+        .root-cause-highlight textarea {
+            border-color: var(--gold-light) !important;
+            background: #fffefb !important;
+        }
+
+        .action-card {
+            background: #f5f8fa;
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid #dce6ed;
+        }
+
+        .page-footer {
+            text-align: center;
+            font-size: 0.62rem;
+            color: #aaa;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            padding: 10px 20px 14px;
+            border-top: 1px solid var(--border);
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* Print / PDF Optimization */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                margin: 0;
+            }
+            .a4-container {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+                width: 100%;
+                background: #fff;
+            }
+            .toolbar {
+                display: none !important;
+            }
+            .page-content {
+                padding: 18px 20px 12px 20px;
+            }
+
+            /* Jaga blok identitas, akar masalah, tindakan tetap utuh */
+            .identity-row,
+            .root-cause-highlight,
+            .action-card {
+                box-shadow: none;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            /* Bagian 5 Whys boleh terpotong antar langkah, tapi setiap langkah utuh */
+            .section-card.whys-section {
+                break-inside: auto;
+                page-break-inside: auto;
+                box-shadow: none;
+            }
+            .why-step {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .why-circle {
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .root-cause-highlight {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .page-footer {
+                font-size: 0.55rem;
+                padding: 6px 10px 8px;
+            }
+
+            @page {
+                size: A4;
+                margin: 12mm 14mm 12mm 14mm;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .page-content { padding: 16px 12px 12px 12px; }
+            .header-row { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+            .branding { text-align: left; max-width: 100%; font-size: 0.72rem; }
+            .main-title h1 { font-size: 1.4rem; }
+            .identity-row { gap: 10px; padding: 12px 14px; }
+            .identity-field { flex: 1 1 100%; min-width: 100%; }
+            .why-step .why-number-col { width: 40px; }
+            .why-step .why-circle { width: 32px; height: 32px; font-size: 0.85rem; }
+            .why-step .why-input-col { padding-left: 6px; }
+            .section-card { padding: 14px 12px; }
+            .section-card .section-header h2 { font-size: 0.9rem; }
+            .section-card .section-hint { padding-left: 40px; font-size: 0.7rem; }
+            .toolbar { padding: 10px 12px; gap: 8px; }
+            .btn { padding: 8px 14px !important; font-size: 0.78rem !important; }
+            textarea, input[type="text"] { font-size: 0.85rem !important; padding: 9px 10px !important; }
+        }
+        @media (max-width: 380px) {
+            .main-title h1 { font-size: 1.2rem; letter-spacing: 0.03em; }
+            .why-step .why-circle { width: 28px; height: 28px; font-size: 0.75rem; }
+            .why-step .why-number-col { width: 34px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="a4-container" id="a4Container">
+        <div class="toolbar" id="toolbar">
+            <span class="save-indicator" id="saveIndicator">
+                <span class="dot"></span> Tersimpan otomatis
+            </span>
+            <button class="btn btn-reset" onclick="resetForm()" title="Hapus semua isian">
+                🗑️ Reset
+            </button>
+            <button class="btn btn-save-pdf" onclick="saveAsPDF()" title="Simpan sebagai PDF">
+                📄 Simpan PDF
+            </button>
+        </div>
+
+        <div class="page-content" id="pageContent">
+            <div class="header-row">
+                <div></div>
+                <div class="branding">
+                    <span class="brand-icon">🎯</span><br>
+                    <strong>Synergy Performa</strong><br>
+                    Training and Consulting<br>
+                    <a href="https://synergyperforma.com/" target="_blank" rel="noopener">synergyperforma.com</a>
+                </div>
+            </div>
+
+            <div class="main-title">
+                <span class="sub-icon">🔍</span>
+                <h1>5 WHYS EXERCISE</h1>
+            </div>
+
+            <div class="identity-row">
+                <div class="identity-field">
+                    <label for="nama"><span class="ico">👤</span> Nama</label>
+                    <input type="text" id="nama" placeholder="Nama lengkap Anda" autocomplete="name">
+                </div>
+                <div class="identity-field">
+                    <label for="perusahaan"><span class="ico">🏢</span> Perusahaan</label>
+                    <input type="text" id="perusahaan" placeholder="Nama perusahaan" autocomplete="organization">
+                </div>
+                <div class="identity-field">
+                    <label for="departemen"><span class="ico">📂</span> Departemen</label>
+                    <input type="text" id="departemen" placeholder="Departemen / Divisi">
+                </div>
+            </div>
+
+            <!-- Problem Statement -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-icon">⚠️</span>
+                    <h2>Pernyataan Masalah</h2>
+                </div>
+                <p class="section-hint">Tuliskan masalah secara singkat, spesifik, dan jelas. Fokus pada satu isu utama yang ingin dianalisis.</p>
+                <textarea id="problemStatement" rows="3" placeholder="Deskripsikan masalah yang terjadi secara ringkas dan objektif..."></textarea>
+            </div>
+
+            <!-- 5 Whys Stages (dengan class whys-section untuk kontrol cetak) -->
+            <div class="section-card whys-section">
+                <div class="section-header">
+                    <span class="section-icon">❓</span>
+                    <h2>Tahapan 5 Whys</h2>
+                </div>
+                <p class="section-hint">Tanyakan "Mengapa?" secara berulang. Setiap jawaban menjadi dasar pertanyaan berikutnya. Gali hingga akar penyebab ditemukan.</p>
+                <div class="whys-cascade">
+                    <div class="why-step">
+                        <div class="why-number-col">
+                            <div class="why-circle">1</div>
+                            <div class="why-connector"></div>
+                        </div>
+                        <div class="why-input-col">
+                            <label>Why #1 &nbsp;—&nbsp; Mengapa masalah ini terjadi?</label>
+                            <input type="text" id="why1" placeholder="Jawaban pertama...">
+                        </div>
+                    </div>
+                    <div class="why-step">
+                        <div class="why-number-col">
+                            <div class="why-circle">2</div>
+                            <div class="why-connector"></div>
+                        </div>
+                        <div class="why-input-col">
+                            <label>Why #2 &nbsp;—&nbsp; Mengapa jawaban #1 terjadi?</label>
+                            <input type="text" id="why2" placeholder="Jawaban kedua...">
+                        </div>
+                    </div>
+                    <div class="why-step">
+                        <div class="why-number-col">
+                            <div class="why-circle">3</div>
+                            <div class="why-connector"></div>
+                        </div>
+                        <div class="why-input-col">
+                            <label>Why #3 &nbsp;—&nbsp; Mengapa jawaban #2 terjadi?</label>
+                            <input type="text" id="why3" placeholder="Jawaban ketiga...">
+                        </div>
+                    </div>
+                    <div class="why-step">
+                        <div class="why-number-col">
+                            <div class="why-circle">4</div>
+                            <div class="why-connector"></div>
+                        </div>
+                        <div class="why-input-col">
+                            <label>Why #4 &nbsp;—&nbsp; Mengapa jawaban #3 terjadi?</label>
+                            <input type="text" id="why4" placeholder="Jawaban keempat...">
+                        </div>
+                    </div>
+                    <div class="why-step">
+                        <div class="why-number-col">
+                            <div class="why-circle">5</div>
+                            <div class="why-connector"></div>
+                        </div>
+                        <div class="why-input-col">
+                            <label>Why #5 &nbsp;—&nbsp; Mengapa jawaban #4 terjadi?</label>
+                            <input type="text" id="why5" placeholder="Jawaban kelima (akar terdalam)...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Root Cause -->
+            <div class="root-cause-highlight">
+                <div class="section-header">
+                    <span class="section-icon">🌱</span>
+                    <h2>Akar Masalah</h2>
+                </div>
+                <p class="section-hint">Simpulkan akar penyebab utama berdasarkan rangkaian jawaban 5 Whys di atas. Ini adalah penyebab fundamental yang perlu ditangani.</p>
+                <textarea id="rootCause" rows="3" placeholder="Tuliskan akar masalah yang telah teridentifikasi..."></textarea>
+            </div>
+
+            <!-- Corrective Actions -->
+            <div class="action-card">
+                <div class="section-header">
+                    <span class="section-icon">🔧</span>
+                    <h2>Tindakan Perbaikan</h2>
+                </div>
+                <p class="section-hint">Rencanakan langkah konkret untuk mengatasi akar masalah. Sertakan penanggung jawab dan target waktu jika diperlukan.</p>
+                <textarea id="correctiveActions" rows="4" placeholder="Tuliskan rencana tindakan perbaikan yang spesifik dan terukur..."></textarea>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            adapted from "5 Whys Method" by Sakichi Toyoda
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const fieldIds = [
+                'nama', 'perusahaan', 'departemen',
+                'problemStatement',
+                'why1', 'why2', 'why3', 'why4', 'why5',
+                'rootCause', 'correctiveActions'
+            ];
+            const saveIndicator = document.getElementById('saveIndicator');
+            let saveTimeout;
+
+            function flashSaveIndicator() {
+                saveIndicator.classList.add('visible');
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(() => {
+                    saveIndicator.classList.remove('visible');
+                }, 2000);
+            }
+
+            function saveToLocalStorage() {
+                const data = {};
+                fieldIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) data[id] = el.value || '';
+                });
+                try {
+                    localStorage.setItem('5whys_exercise_data', JSON.stringify(data));
+                    flashSaveIndicator();
+                } catch (e) {
+                    console.warn('Gagal menyimpan ke localStorage:', e.message);
+                }
+            }
+
+            function loadFromLocalStorage() {
+                try {
+                    const raw = localStorage.getItem('5whys_exercise_data');
+                    if (raw) {
+                        const data = JSON.parse(raw);
+                        fieldIds.forEach(id => {
+                            const el = document.getElementById(id);
+                            if (el && data[id] !== undefined) el.value = data[id];
+                        });
+                    }
+                } catch (e) {
+                    console.warn('Gagal memuat data:', e.message);
+                }
+            }
+
+            function attachListeners() {
+                fieldIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', saveToLocalStorage);
+                        el.addEventListener('change', saveToLocalStorage);
+                    }
+                });
+            }
+
+            window.resetForm = function() {
+                if (!confirm('⚠️ Hapus seluruh isian? Data yang tersimpan juga akan dihapus.')) return;
+                fieldIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+                try {
+                    localStorage.removeItem('5whys_exercise_data');
+                } catch (e) {}
+                saveIndicator.classList.remove('visible');
+                const firstField = document.getElementById('nama');
+                if (firstField) firstField.focus();
+            };
+
+            window.saveAsPDF = function() {
+                const btn = document.querySelector('.btn-save-pdf');
+                if (btn) {
+                    btn.textContent = '⏳ Membuka dialog...';
+                    btn.style.opacity = '0.7';
+                    setTimeout(() => {
+                        btn.textContent = '📄 Simpan PDF';
+                        btn.style.opacity = '1';
+                    }, 1500);
+                }
+                window.print();
+            };
+
+            function init() {
+                loadFromLocalStorage();
+                attachListeners();
+                const namaEl = document.getElementById('nama');
+                if (namaEl && !namaEl.value.trim() && window.innerWidth > 768) {
+                    namaEl.focus();
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+            window.addEventListener('beforeunload', saveToLocalStorage);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) saveToLocalStorage();
+            });
+        })();
+    </script>
+</body>
+</html>
